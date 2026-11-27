@@ -1,4 +1,5 @@
 <script>
+  import { onMount } from 'svelte';
   import Navbar from './components/Navbar.svelte';
   import PolicyEditor from './components/PolicyEditor.svelte';
   import PolicyResults from './components/PolicyResults.svelte';
@@ -21,6 +22,39 @@
   let toastTimer = null;
 
   let analysis = $derived(analyzePolicy(rawJson, Number(options.maxChars) || 6144));
+
+  // Deep-link support for users and AI browser agents (?sample=..., ?limit=..., #policy=...)
+  onMount(() => {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const limitParam = Number(params.get('limit'));
+      if (limitParam >= 256 && limitParam <= 50000) options.maxChars = limitParam;
+
+      const prefixParam = params.get('prefix');
+      if (prefixParam) options.baseName = prefixParam;
+
+      if (params.get('separateFiles') === 'true') options.separateReadWritePolicies = true;
+      if (params.get('groupByService') === 'true') options.groupByService = true;
+      if (params.get('clean') === 'false') options.cleanDuplicates = false;
+
+      const hash = window.location.hash || '';
+      if (hash.startsWith('#policy=')) {
+        const decoded = decodeURIComponent(hash.slice('#policy='.length));
+        const parsed = JSON.parse(decoded);
+        rawJson = JSON.stringify(parsed, null, 2);
+        runSplit();
+        return;
+      }
+
+      const sampleId = params.get('sample');
+      if (sampleId) {
+        const match = SAMPLE_POLICIES.find((s) => s.id === sampleId);
+        if (match) handleLoadSample(match);
+      }
+    } catch (err) {
+      errorBanner = `Could not load policy from URL parameter: ${err.message}`;
+    }
+  });
 
   // Instant live re-split when options change after the user has already run a split
   $effect(() => {
@@ -233,6 +267,7 @@
         >
           AWS IAM Quotas
         </a>
+        <a href="./llms.txt" class="mono">llms.txt</a>
       </div>
     </div>
   </footer>

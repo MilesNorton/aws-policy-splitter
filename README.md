@@ -103,6 +103,14 @@ aws-policy-splitter/
 
 ---
 
+## For AI Agents & Browser Automation
+
+- **LLM-Friendly Docs**: [`llms.txt`](https://milesnorton.github.io/aws-policy-splitter/llms.txt) and [`llms-full.txt`](https://milesnorton.github.io/aws-policy-splitter/llms-full.txt) follow the `llmstxt.org` specification.
+- **Programmatic Browser API**: `window.awsPolicySplitter.split(policy, options)` and `window.awsPolicySplitter.toTerraformHCL(policies)` are exposed directly on `window` for Playwright/browser agents.
+- **URL Deep Linking**: Pre-configure via `?sample=oversized-platform&limit=6144&separateFiles=true` or `#policy=<URL-encoded JSON>`.
+
+---
+
 ## Contributing
 
 Contributions are welcome! Please read [CONTRIBUTING.md](CONTRIBUTING.md) and our [Code of Conduct](CODE_OF_CONDUCT.md) before opening a pull request.

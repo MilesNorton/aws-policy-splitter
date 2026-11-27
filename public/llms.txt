@@ -1,0 +1,45 @@
+# AWS Policy Splitter
+
+> Free, open-source, 100% client-side web tool that cleans duplicate actions, separates Read vs. Write statements, and splits oversized AWS IAM and AWS Organizations JSON policies under official 2026 character quotas. All processing runs locally in browser memory with zero backend uploads.
+
+- Live App: https://milesnorton.github.io/aws-policy-splitter/
+- Full LLM Reference: https://milesnorton.github.io/aws-policy-splitter/llms-full.txt
+- Source Code (MIT License): https://github.com/MilesNorton/aws-policy-splitter
+
+## Problem Solved
+
+Fixes AWS IAM `LimitExceeded: Cannot exceed quota for PolicySize: 6144` (and `10240`, `5120`, `2048`) errors encountered in Terraform, AWS CDK, CloudFormation, EKS Karpenter, IAM Access Analyzer, and the AWS Console—without loosening least-privilege permissions or altering AWS IAM evaluation semantics.
+
+## 2026 AWS Policy Character Quotas Supported
+
+- Customer Managed IAM Policy: 6,144 characters (excluding whitespace)
+- Inline IAM Policy (Role): 10,240 characters (excluding whitespace)
+- Inline IAM Policy (Group): 5,120 characters (excluding whitespace)
+- Inline IAM Policy (User): 2,048 characters (excluding whitespace)
+- AWS Organizations Service Control Policy (SCP): 10,240 characters (doubled May 15, 2026; CLI/SDK counts whitespace)
+- AWS Organizations Resource Control Policy (RCP): 5,120 characters (CLI/SDK counts whitespace)
+- Custom limit: any value from 256 to 50,000 characters
+
+## Core Capabilities
+
+- Exact AWS non-whitespace character counting (`JSON.stringify(policy).length`)
+- Automatic splitting with binary-search chunking for oversized single statements (by `Action` or `Resource`)
+- Fail-safe Read (`Get*`, `List*`, `Describe*`, `Query`, `Scan`, `Head*`) vs. Write/Admin (`Put*`, `Create*`, `Delete*`, `iam:PassRole`, `sts:AssumeRole`, `*`) categorization
+- Optional dedicated `-read.json`, `-write.json`, and `-deny.json` output files
+- Safe IAM semantics: never merges incompatible `Effect`, `Resource`/`NotResource`, `Condition`, or `Principal` blocks; preserves `Deny` and `NotAction` intact
+- Deduplication of actions/resources, wildcard subsumption, deterministic sorting, and valid alphanumeric AWS `Sid` generation (`[A-Za-z0-9]+`)
+- Exports: Syntax-highlighted JSON, visual Statements Inspector, individual `.json` files, bundled `.zip`, Terraform HCL (`aws_iam_policy`), and AWS CLI `create-policy` scripts
+
+## Using This Page as an AI Agent
+
+- **Browser / Playwright Agents**: Use `window.awsPolicySplitter.split(policyObject, options)` directly in page context for structured JSON output, or interact with `#policy-json-editor` and `#btn-split-policy`.
+- **URL Deep Links**:
+  - `?sample=oversized-platform` | `?sample=messy-devops` | `?sample=strict-conditional`
+  - `?limit=6144&separateFiles=true&groupByService=true&prefix=my-role`
+  - `#policy=<encodeURIComponent(JSON.stringify(policy))>`
+
+## Docs & Resources
+
+- [Full Agent & Developer Guide (llms-full.txt)](https://milesnorton.github.io/aws-policy-splitter/llms-full.txt): Complete quota details, classification rules, DOM selectors, URL parameters, and JS API reference
+- [GitHub Repository](https://github.com/MilesNorton/aws-policy-splitter): Source code, unit tests, and MIT license
+- [AWS IAM Quotas Reference](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_iam-quotas.html): Official AWS documentation

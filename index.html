@@ -15,6 +15,8 @@
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://milesnorton.github.io/aws-policy-splitter/" />
   <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="alternate" type="text/plain" href="./llms.txt" title="LLM-friendly documentation (llms.txt)" />
+  <link rel="alternate" type="text/plain" href="./llms-full.txt" title="Full AI agent documentation (llms-full.txt)" />
 
   <!-- Open Graph / Social Sharing -->
   <meta property="og:type" content="website" />
@@ -61,6 +63,7 @@
           "@type": "WebApplication",
           "name": "AWS Policy Splitter",
           "url": "https://milesnorton.github.io/aws-policy-splitter/",
+          "dateModified": "2026-11-27",
           "description": "Free, open-source, 100% client-side AWS IAM policy cleaner, read/write action categorizer, and quota-compliant policy splitter with Terraform HCL and AWS CLI export.",
           "applicationCategory": "DeveloperApplication",
           "operatingSystem": "Any (Web Browser)",
@@ -68,6 +71,11 @@
           "isAccessibleForFree": true,
           "license": "https://opensource.org/licenses/MIT",
           "codeRepository": "https://github.com/MilesNorton/aws-policy-splitter",
+          "softwareHelp": {
+            "@type": "CreativeWork",
+            "url": "https://milesnorton.github.io/aws-policy-splitter/llms-full.txt",
+            "name": "AWS Policy Splitter AI Agent & Developer Reference"
+          },
           "offers": {
             "@type": "Offer",
             "price": "0",
@@ -79,6 +87,7 @@
             "Read vs. Write AWS IAM action categorization",
             "Duplicate action and redundant wildcard cleanup",
             "Terraform aws_iam_policy HCL, AWS CLI, and ZIP archive export",
+            "Programmatic browser API (window.awsPolicySplitter) and URL deep linking",
             "100% client-side processing with zero server uploads"
           ]
         },
@@ -135,6 +144,31 @@
 </head>
 <body>
   <div id="app"></div>
+  <noscript>
+    <main style="max-width:860px;margin:2rem auto;padding:1.5rem;font-family:system-ui,sans-serif;color:#cdd6f4;background:#1e1e2e;border-radius:12px;">
+      <h1>AWS Policy Splitter — Split Oversized AWS IAM Policies Cleanly</h1>
+      <p>
+        Free, open-source, 100% client-side tool to fix <code>LimitExceeded: Cannot exceed quota for PolicySize: 6144</code> errors.
+        Clean duplicate actions, separate Read and Write statements, preserve Conditions and Explicit Denies, and split oversized AWS IAM JSON documents into compliant files, ZIP archives, Terraform HCL, or AWS CLI commands.
+      </p>
+      <h2>2026 AWS IAM &amp; Organizations Policy Character Quotas</h2>
+      <ul>
+        <li>Customer Managed IAM Policy: 6,144 characters (excluding whitespace)</li>
+        <li>Inline IAM Policy (Role): 10,240 characters (excluding whitespace)</li>
+        <li>Inline IAM Policy (Group): 5,120 characters (excluding whitespace)</li>
+        <li>Inline IAM Policy (User): 2,048 characters (excluding whitespace)</li>
+        <li>AWS Organizations Service Control Policy (SCP): 10,240 characters (updated May 2026; CLI/SDK counts whitespace)</li>
+        <li>AWS Organizations Resource Control Policy (RCP): 5,120 characters (CLI/SDK counts whitespace)</li>
+      </ul>
+      <h2>Machine-Readable &amp; AI Agent Documentation</h2>
+      <p>
+        Enable JavaScript to use the interactive workbench, or read the LLM-friendly documentation at
+        <a href="./llms.txt" style="color:#a6e3a1;">llms.txt</a> and
+        <a href="./llms-full.txt" style="color:#a6e3a1;">llms-full.txt</a>, or view the MIT open-source repository on
+        <a href="https://github.com/MilesNorton/aws-policy-splitter" style="color:#a6e3a1;">GitHub</a>.
+      </p>
+    </main>
+  </noscript>
   <script type="module" src="/src/main.js"></script>
 </body>
 </html>

@@ -16,27 +16,28 @@ AWS IAM enforces strict character quotas on policy documents (6,144 non-whitespa
 
 ## Features
 
-- **Exact AWS Quota Calculation** — Measures policy size using AWS's real rule (compact JSON excluding whitespace) with live progress meters for Managed (`6,144`), Inline Role (`10,240`), Inline Group (`5,120`), Inline User (`2,048`), Org SCP (`5,120`), and custom limits.
+- **Exact AWS Quota Calculation** — Measures policy size using AWS's real rule (compact JSON excluding whitespace) with live progress meters for Managed (`6,144`), Inline Role (`10,240`), Inline Group (`5,120`), Inline User (`2,048`), Org SCP (`10,240`), Org RCP (`5,120`), and custom limits.
 - **Read vs. Write Categorization** — Separates read-only query actions (`Get*`, `List*`, `Describe*`, `Query`, `Scan`, `Head*`, etc.) from mutating & privilege actions (`Put*`, `Create*`, `Delete*`, `iam:PassRole`, `sts:AssumeRole`, `*`), with an option to emit dedicated `-read.json` and `-write.json` policy files.
 - **Safe IAM Semantics** — Never merges statements with different `Effect`, `Resource`/`NotResource`, `Condition`, or `Principal` blocks. Preserves explicit `Deny` and `NotAction` statements intact.
 - **Policy Cleaning & Normalization** — Deduplicates actions and resources, prunes actions subsumed by wildcards within the same statement, merges compatible statements, sorts deterministically, and generates valid alphanumeric AWS `Sid`s (`[A-Za-z0-9]+`).
 - **Automatic Oversized Statement Chunking** — Even a single statement containing hundreds of actions or resource ARNs is cleanly chunked via binary search so every output document strictly satisfies your character limit.
 - **Security & Hygiene Insights** — Highlights broad wildcards (`*`, `s3:*`), sensitive permissions (`iam:PassRole`, `kms:Decrypt`, `secretsmanager:GetSecretValue`), write actions targeting `Resource: "*"`, and AWS's 10-managed-policy-per-role attachment limit.
 - **Instant Exports** — Syntax-highlighted JSON viewer, interactive Statements Inspector, individual `.json` downloads, zero-dependency `.zip` archive download, **Terraform HCL** (`aws_iam_policy`), and **AWS CLI** scripts.
-- **100% Private & Zero Backend** — Pure static app hosted on GitHub Pages. Zero telemetry, zero network uploads, works offline once loaded.
+- **100% Private & Zero Backend** — Pure static app hosted on GitHub Pages with Catppuccin Mocha & Latte (Green) theming. Zero telemetry, zero network uploads, works offline once loaded.
 
 ---
 
-## AWS IAM Character Quotas
+## AWS IAM & Organizations Character Quotas (2026)
 
-| Policy Type | AWS Limit (excl. whitespace) |
+| Policy Type | AWS Limit |
 | --- | ---: |
-| Customer Managed Policy | 6,144 characters |
-| Inline Policy (IAM Role) | 10,240 characters |
-| Inline Policy (IAM Group) | 5,120 characters |
-| Inline Policy (IAM User) | 2,048 characters |
-| AWS Organizations SCP / RCP | 5,120 characters |
-| Managed Policies Attached per Role (default) | 10 policies |
+| Customer Managed Policy | 6,144 chars (excl. whitespace) |
+| Inline Policy (IAM Role) | 10,240 chars (excl. whitespace) |
+| Inline Policy (IAM Group) | 5,120 chars (excl. whitespace) |
+| Inline Policy (IAM User) | 2,048 chars (excl. whitespace) |
+| AWS Organizations SCP *(updated May 2026)* | 10,240 chars *(CLI/SDK counts whitespace)* |
+| AWS Organizations RCP | 5,120 chars *(CLI/SDK counts whitespace)* |
+| Managed Policies Attached per Role (default) | 10 policies (increasable to 20) |
 
 ---
 

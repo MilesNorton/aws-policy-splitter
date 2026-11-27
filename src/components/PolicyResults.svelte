@@ -673,18 +673,19 @@
     align-items: center;
     gap: 0.42rem;
     height: 32px;
-    padding: 0 0.8rem;
+    padding: 0 0.85rem;
     border-radius: var(--radius-sm);
-    border: 1px solid var(--ink-primary);
-    background: var(--ink-primary);
-    color: var(--ink-inverse);
+    border: 1px solid var(--accent);
+    background: var(--accent);
+    color: var(--accent-on);
     font-size: 0.78rem;
-    font-weight: 600;
-    transition: opacity var(--t-fast), transform var(--t-fast);
+    font-weight: 650;
+    transition: background var(--t-fast), transform var(--t-fast);
   }
 
   .zip-btn:hover {
-    opacity: 0.88;
+    background: var(--accent-hover);
+    border-color: var(--accent-hover);
     transform: translateY(-1px);
   }
 
@@ -978,13 +979,14 @@
   .tool-btn.primary-mini {
     background: var(--accent);
     border-color: var(--accent);
-    color: #fff;
+    color: var(--accent-on);
+    font-weight: 650;
   }
 
   .tool-btn.primary-mini:hover {
     background: var(--accent-hover);
     border-color: var(--accent-hover);
-    color: #fff;
+    color: var(--accent-on);
   }
 
   .tf-role-group {

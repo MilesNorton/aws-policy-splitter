@@ -1,7 +1,7 @@
 <script>
   import { SAMPLE_POLICIES } from '../lib/samples.js';
 
-  let { theme = 'light', onToggleTheme, onLoadSample } = $props();
+  let { theme = 'dark', onToggleTheme, onLoadSample } = $props();
 
   let samplesOpen = $state(false);
   let dropdownEl = $state(null);
@@ -32,10 +32,10 @@
       <a href="#top" class="brand" aria-label="AWS Policy Splitter Home">
         <span class="brand-mark" aria-hidden="true">
           <svg viewBox="0 0 28 28" fill="none">
-            <rect width="28" height="28" rx="7" fill="currentColor" class="mark-bg" />
+            <rect width="28" height="28" rx="7" fill="var(--bg-well)" stroke="var(--border-default)" stroke-width="1" />
             <rect x="6.5" y="7" width="15" height="4.2" rx="1.4" fill="var(--accent)" />
-            <rect x="6.5" y="13.2" width="6.6" height="7.8" rx="1.4" fill="var(--ink-inverse)" opacity="0.92" />
-            <rect x="14.9" y="13.2" width="6.6" height="7.8" rx="1.4" fill="var(--ink-inverse)" opacity="0.56" />
+            <rect x="6.5" y="13.2" width="6.6" height="7.8" rx="1.4" fill="var(--ink-primary)" opacity="0.92" />
+            <rect x="14.9" y="13.2" width="6.6" height="7.8" rx="1.4" fill="var(--read)" opacity="0.88" />
           </svg>
         </span>
         <span class="brand-text">
@@ -102,8 +102,8 @@
         type="button"
         class="icon-btn"
         onclick={onToggleTheme}
-        aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
-        title={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+        aria-label={theme === 'dark' ? 'Switch to Catppuccin Latte (light)' : 'Switch to Catppuccin Mocha (dark)'}
+        title={theme === 'dark' ? 'Switch to Catppuccin Latte (light)' : 'Switch to Catppuccin Mocha (dark)'}
       >
         {#if theme === 'dark'}
           <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6">

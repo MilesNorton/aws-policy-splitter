@@ -14,14 +14,10 @@
 
   let inputMode = $state('editor'); // 'editor' | 'upload'
   let isDragging = $state(false);
-  let customLimitMode = $state(false);
+  let activePresetId = $state('managed');
   let fileInputEl = $state(null);
 
-  let selectedPresetId = $derived.by(() => {
-    if (customLimitMode) return 'custom';
-    const found = POLICY_PRESETS.find((p) => p.limit === Number(options.maxChars));
-    return found ? found.id : 'custom';
-  });
+  let selectedPresetId = $derived(activePresetId);
 
   let meterPercent = $derived(
     analysis?.valid ? Math.min(100, (analysis.awsChars / options.maxChars) * 100) : 0
@@ -35,12 +31,12 @@
   });
 
   function selectPreset(preset) {
-    customLimitMode = false;
+    activePresetId = preset.id;
     options.maxChars = preset.limit;
   }
 
   function enableCustomLimit() {
-    customLimitMode = true;
+    activePresetId = 'custom';
   }
 
   function handleFormat() {
@@ -795,14 +791,14 @@
   }
 
   .preset-chip.selected {
-    background: var(--ink-primary);
-    color: var(--ink-inverse);
-    border-color: var(--ink-primary);
+    background: var(--accent-soft);
+    color: var(--accent-ink);
+    border-color: var(--accent);
   }
 
   .chip-num {
     font-size: 0.72rem;
-    opacity: 0.76;
+    opacity: 0.8;
   }
 
   .custom-limit-row {
@@ -884,9 +880,9 @@
     width: 12px;
     height: 12px;
     border-radius: 50%;
-    background: var(--bg-surface);
+    background: var(--ink-secondary);
     box-shadow: var(--shadow-xs);
-    transition: transform var(--t-fast);
+    transition: transform var(--t-fast), background var(--t-fast);
   }
 
   .toggle-item input:checked + .toggle-track {
@@ -896,7 +892,7 @@
 
   .toggle-item input:checked + .toggle-track .toggle-thumb {
     transform: translateX(14px);
-    background: #fff;
+    background: var(--accent-on);
   }
 
   .toggle-item input:focus-visible + .toggle-track {
@@ -933,18 +929,18 @@
     border: none;
     border-radius: var(--radius-sm);
     background: var(--accent);
-    color: #fff;
+    color: var(--accent-on);
     font-size: 0.92rem;
-    font-weight: 650;
+    font-weight: 700;
     letter-spacing: -0.01em;
-    box-shadow: 0 1px 2px hsla(26, 90%, 20%, 0.25), inset 0 1px 0 hsla(0, 0%, 100%, 0.22);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.25);
     transition: background var(--t-fast), transform var(--t-fast), box-shadow var(--t-fast);
   }
 
   .primary-cta:hover:not(:disabled) {
     background: var(--accent-hover);
     transform: translateY(-1px);
-    box-shadow: 0 6px 18px -6px hsla(26, 92%, 40%, 0.55), inset 0 1px 0 hsla(0, 0%, 100%, 0.25);
+    box-shadow: 0 8px 20px -8px var(--accent-ring), inset 0 1px 0 rgba(255, 255, 255, 0.32);
   }
 
   .primary-cta:active:not(:disabled) {
@@ -952,18 +948,18 @@
   }
 
   .primary-cta:disabled {
-    opacity: 0.42;
+    opacity: 0.4;
     cursor: not-allowed;
     box-shadow: none;
   }
 
   .shortcut {
     font-size: 0.72rem;
-    font-weight: 500;
-    padding: 0.1rem 0.38rem;
+    font-weight: 600;
+    padding: 0.1rem 0.4rem;
     border-radius: 4px;
-    background: hsla(0, 0%, 100%, 0.18);
-    color: #fff;
+    background: rgba(17, 17, 27, 0.14);
+    color: var(--accent-on);
   }
 
   .sr-only {

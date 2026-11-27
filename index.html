@@ -1,24 +1,49 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AWS Policy Splitter — Clean, Categorize & Split IAM Policies</title>
+  <title>AWS Policy Splitter — Split Oversized AWS IAM Policies (6,144 Char Limit)</title>
   <meta
     name="description"
-    content="Free, open-source, 100% client-side AWS IAM policy splitter. Clean duplicates, separate read and write statements, and split oversized JSON policies under AWS 6,144 and 10,240 character quotas."
+    content="Fix AWS IAM LimitExceeded: PolicySize 6144 errors instantly. Clean duplicate actions, separate read/write statements, and split oversized IAM JSON policies into AWS-compliant files, ZIP, or Terraform HCL — 100% client-side in your browser."
   />
+  <meta
+    name="keywords"
+    content="aws iam policy splitter, aws policy size limit 6144, LimitExceeded PolicySize 6144, split aws iam policy json, aws iam character counter, separate read write iam policy, terraform aws_iam_policy splitter, aws scp 10240 character limit"
+  />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://milesnorton.github.io/aws-policy-splitter/" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+
+  <!-- Open Graph / Social Sharing -->
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="AWS Policy Splitter — Clean, Categorize & Split IAM Policies" />
+  <meta property="og:site_name" content="AWS Policy Splitter" />
+  <meta property="og:url" content="https://milesnorton.github.io/aws-policy-splitter/" />
+  <meta property="og:title" content="AWS Policy Splitter — Split Oversized AWS IAM Policies (6,144 Char Limit)" />
   <meta
     property="og:description"
-    content="Clean duplicates, separate read/write IAM actions, and split oversized policies under AWS character limits — entirely in your browser."
+    content="Free, open-source, 100% client-side tool to clean duplicates, separate read & write actions, and split oversized AWS IAM policies into compliant JSON or Terraform HCL."
   />
-  <meta name="theme-color" content="#f7f6f2" />
+  <meta property="og:image" content="https://milesnorton.github.io/aws-policy-splitter/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="AWS Policy Splitter workbench in Catppuccin Mocha with Green accents splitting an 8,109-character IAM policy into compliant documents" />
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="AWS Policy Splitter — Split Oversized AWS IAM Policies" />
+  <meta
+    name="twitter:description"
+    content="Fix AWS IAM PolicySize 6144 errors. Clean duplicates, split Read/Write actions, and export JSON, ZIP, or Terraform HCL — 100% in your browser."
+  />
+  <meta name="twitter:image" content="https://milesnorton.github.io/aws-policy-splitter/og-image.png" />
+
+  <meta name="theme-color" content="#1e1e2e" />
   <link
     rel="icon"
     type="image/svg+xml"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23161614'/%3E%3Cpath d='M9 10h14v4H9zm0 8h6v4H9zm8 0h6v4h-6z' fill='%23f08a24'/%3E%3C/svg%3E"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231e1e2e'/%3E%3Cpath d='M8 9h16v4.5H8z' fill='%23a6e3a1'/%3E%3Cpath d='M8 15.5h7v7.5H8z' fill='%23cdd6f4'/%3E%3Cpath d='M17 15.5h7v7.5h-7z' fill='%2394e2d5'/%3E%3C/svg%3E"
   />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -26,12 +51,83 @@
     href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
     rel="stylesheet"
   />
+
+  <!-- Structured Data (WebApplication + FAQPage) -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "name": "AWS Policy Splitter",
+          "url": "https://milesnorton.github.io/aws-policy-splitter/",
+          "description": "Free, open-source, 100% client-side AWS IAM policy cleaner, read/write action categorizer, and quota-compliant policy splitter with Terraform HCL and AWS CLI export.",
+          "applicationCategory": "DeveloperApplication",
+          "operatingSystem": "Any (Web Browser)",
+          "browserRequirements": "Requires JavaScript",
+          "isAccessibleForFree": true,
+          "license": "https://opensource.org/licenses/MIT",
+          "codeRepository": "https://github.com/MilesNorton/aws-policy-splitter",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "featureList": [
+            "Exact AWS IAM non-whitespace character counter",
+            "Automatic splitting under 6,144 and 10,240 character AWS quotas",
+            "Read vs. Write AWS IAM action categorization",
+            "Duplicate action and redundant wildcard cleanup",
+            "Terraform aws_iam_policy HCL, AWS CLI, and ZIP archive export",
+            "100% client-side processing with zero server uploads"
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Why am I getting LimitExceeded: Cannot exceed quota for PolicySize: 6144 in AWS IAM?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "AWS enforces a hard, non-adjustable quota of 6,144 non-whitespace characters on every customer managed IAM policy. Splitting the document into multiple managed policies resolves the error without loosening least-privilege permissions."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Does AWS IAM count spaces and line breaks toward the 6,144 character limit?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "For IAM managed and inline policies, AWS ignores whitespace when measuring policy size. For AWS Organizations SCPs (10,240 characters since May 2026) and RCPs (5,120 characters) submitted via CLI, SDK, or Terraform, whitespace is counted unless the JSON is minified."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Does splitting an AWS IAM policy change how permissions are evaluated?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. AWS evaluates all identity-based policies attached to a role or user together, where any explicit Deny overrides any Allow. AWS Policy Splitter preserves Effect, Resource, Condition, Principal, and NotAction semantics intact."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Is it safe to paste production AWS IAM policies into AWS Policy Splitter?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. AWS Policy Splitter runs 100% client-side in browser memory with zero backend servers and zero telemetry. Policy JSON never leaves your machine."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  </script>
+
   <script>
     (function () {
       try {
         var saved = localStorage.getItem('aps-theme');
-        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-        var theme = saved === 'dark' || saved === 'light' ? saved : prefersDark ? 'dark' : 'light';
+        var theme = saved === 'light' || saved === 'dark' ? saved : 'dark';
         document.documentElement.setAttribute('data-theme', theme);
       } catch (e) {}
     })();

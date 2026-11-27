@@ -34,10 +34,17 @@ export const POLICY_PRESETS = [
   },
   {
     id: 'scp',
-    label: 'Org SCP / RCP',
-    shortLabel: 'SCP',
+    label: 'Org SCP',
+    shortLabel: 'Org SCP',
+    limit: 10240,
+    description: 'AWS Organizations Service Control Policy (10,240 chars since May 2026; CLI/SDK counts whitespace)'
+  },
+  {
+    id: 'rcp',
+    label: 'Org RCP',
+    shortLabel: 'Org RCP',
     limit: 5120,
-    description: 'AWS Organizations Service Control Policy (5,120 chars)'
+    description: 'AWS Organizations Resource Control Policy (5,120 chars)'
   }
 ];
 

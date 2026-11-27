@@ -1,0 +1,9 @@
+{
+  "name": "AWS Policy Splitter",
+  "short_name": "IAM Splitter",
+  "description": "Free, 100% client-side AWS IAM policy cleaner, read/write categorizer, and quota-compliant splitter.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#11111b",
+  "theme_color": "#1e1e2e"
+}

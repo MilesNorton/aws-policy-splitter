@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AWS Policy Splitter — Clean, Categorize & Split IAM Policies</title>
+  <meta
+    name="description"
+    content="Free, open-source, 100% client-side AWS IAM policy splitter. Clean duplicates, separate read and write statements, and split oversized JSON policies under AWS 6,144 and 10,240 character quotas."
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="AWS Policy Splitter — Clean, Categorize & Split IAM Policies" />
+  <meta
+    property="og:description"
+    content="Clean duplicates, separate read/write IAM actions, and split oversized policies under AWS character limits — entirely in your browser."
+  />
+  <meta name="theme-color" content="#f7f6f2" />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23161614'/%3E%3Cpath d='M9 10h14v4H9zm0 8h6v4H9zm8 0h6v4h-6z' fill='%23f08a24'/%3E%3C/svg%3E"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('aps-theme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var theme = saved === 'dark' || saved === 'light' ? saved : prefersDark ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <div id="app"></div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
